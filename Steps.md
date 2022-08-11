@@ -11,3 +11,32 @@
 * Apply animation
 * Few samples of projection system
 
+
+## Open a GeoJSON file.
+
+```
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [125.6, 10.1]
+  },
+  "properties": {
+    "name": "Dinagat Islands"
+  }
+}
+```
+
+[Download sample](/samples/sample.geojson)
+
+<details>
+<summary>Click to for more samples</summary>
+
+- [Asia](/samples/asia.geojson)
+- [Europe](/samples/europe.geojson)
+- [North America](/samples/north-america.geojson)
+- [South America](/samples/south-america.geojson)
+- [Africa](/samples/africa.geojson)
+- [Oceania](/samples/oceania.geojson)
+- [Antarctica](/samples/antarctica.geojson)
+</details>
