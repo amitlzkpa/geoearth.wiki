@@ -51,3 +51,6 @@ GeoJSON supports the following geometry types: Point, LineString, Polygon, Multi
 ## Make a GeoJSON in QGIS
 
 [Download QGIS](https://qgis.org/en/site/forusers/download.html)  
+[Output Sample](/samples/qgis-output.geojson)  
+[Compare your file](https://quickdiff.net/)  
+
