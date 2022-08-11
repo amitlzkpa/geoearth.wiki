@@ -11,6 +11,8 @@
 * Apply animation
 * Few samples of projection system
 
+---
+---
 
 ## Open a GeoJSON file.
 
@@ -41,6 +43,11 @@
 - [Antarctica](/samples/antarctica.geojson)
 </details>
 
-## Describe structure and features of geojson.
+## Describe structure and features of geojson
+
 GeoJSON is a format for encoding a variety of geographic data structures.  
 GeoJSON supports the following geometry types: Point, LineString, Polygon, MultiPoint, MultiLineString, and MultiPolygon. Geometric objects with additional properties are Feature objects. Sets of features are contained by FeatureCollection objects.  
+
+## Make a GeoJSON in QGIS
+
+[Download QGIS](https://qgis.org/en/site/forusers/download.html)  
