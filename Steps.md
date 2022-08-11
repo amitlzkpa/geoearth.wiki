@@ -3,7 +3,7 @@
 * Open a GeoJSON file.
 * Describe structure and features of geojson.
 * Make a GeoJSON in QGIS.
-* Read GeoJSON coordinates and log in console
+* Read a GeoJSON file with Javascript
 * ThreeJS scene setup
 * Draw line with the points
 * Change the projection system
@@ -54,3 +54,6 @@ GeoJSON supports the following geometry types: Point, LineString, Polygon, Multi
 [Output Sample](/samples/qgis-output.geojson)  
 [Compare your file](https://quickdiff.net/)  
 
+## Read a GeoJSON file with Javascript
+
+[Snippet](./Snippets.md#Read%20points)
