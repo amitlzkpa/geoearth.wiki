@@ -15,18 +15,18 @@
 }
 ```
 
-[Download sample](/samples/sample.geojson)
+[Download sample](samples/sample.geojson)
 
 <details>
 <summary>Click to for more samples</summary>
 
-- [Asia](/samples/asia.geojson)
-- [Europe](/samples/europe.geojson)
-- [North America](/samples/north-america.geojson)
-- [South America](/samples/south-america.geojson)
-- [Africa](/samples/africa.geojson)
-- [Oceania](/samples/oceania.geojson)
-- [Antarctica](/samples/antarctica.geojson)
+- [Asia](samples/asia.geojson)
+- [Europe](samples/europe.geojson)
+- [North Americ](/samples/north-america.geojson)
+- [South Americ](/samples/south-america.geojson)
+- [Africa](samples/africa.geojson)
+- [Oceania](samples/oceania.geojson)
+- [Antarctica](samples/antarctica.geojson)
 </details>
 
 ## Describe structure and features of geojson
@@ -39,12 +39,14 @@ GeoJSON supports the following geometry types: Point, LineString, Polygon, Multi
 
 [Video]()  
 [Download QGIS](https://qgis.org/en/site/forusers/download.html)  
-[Output Sample](/samples/qgis-output.geojson)  
+[Output Sample](samples/qgis-output.geojson)  
 [Compare your file](https://quickdiff.net/)  
 ![QGIS Screenshot](images/qgis-screenshot.png)  
 
 ## Read a GeoJSON file with Javascript
 
+GeoJSON is a JSON format for representing spatial data. It can represent spatial data with different properties, such as latitude and longitude, altitude, distance and any arbitrary value. GeoJSON is simple to understand and easy to read, making it a great format for storing spatial data.  
+You can create GeoJSON files from scratch by specifying the coordinates to define points, polylines, or polygons or any of the other supported geometry types. It is also possible to import data from other file formats such as CSV or Shapefiles directly into GeoJSON.  
 
 ```
 function readPoints(inPts) {
