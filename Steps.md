@@ -1,18 +1,4 @@
-# Steps
-
-* Open a GeoJSON file.
-* Describe structure and features of geojson.
-* Make a GeoJSON in QGIS.
-* Read a GeoJSON file with Javascript
-* ThreeJS scene setup
-* Draw line with the points
-* Change the projection system
-* Plot it on a sphere (add threejs sphere)
-* Apply animation
-* Few samples of projection system
-
----
----
+# First session
 
 ## Open a GeoJSON file.
 
@@ -57,3 +43,98 @@ GeoJSON supports the following geometry types: Point, LineString, Polygon, Multi
 ## Read a GeoJSON file with Javascript
 
 [Snippet](./Snippets.md#Read%20points)
+
+## ThreeJS scene setup
+
+Create a threejs viewer.  
+
+<details>
+<summary>Snippet</summary>
+```
+
+let renderer, scene, camera, controls;
+
+function init() {
+    renderer = new THREE.WebGLRenderer();
+    renderer.setSize( window.innerWidth, window.innerHeight );
+    document.body.appendChild( renderer.domElement );
+    
+    
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+    camera.position.set( 20, 20, 20 );
+    controls = new THREE.OrbitControls( camera, renderer.domElement );
+    
+    scene.add( new THREE.AmbientLight( 0x222222 ) );
+    let light = new THREE.DirectionalLight( 0xffffff, 1 );
+    light.position.set( -20, 40, 0 );
+    scene.add( light );
+    scene.add( new THREE.AxesHelper( 20 ) );
+    
+    window.addEventListener( 'resize', onWindowResize, false );
+}
+
+function animate() {
+    requestAnimationFrame( animate );
+    renderer.render( scene, camera );
+}
+
+function onWindowResize(){
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize( window.innerWidth, window.innerHeight );
+}
+
+
+init();
+animate();
+
+let geometry = new THREE.SphereGeometry( 5, 12, 8 );
+
+let material = new THREE.MeshPhongMaterial( {
+  color: 0x00ffff, 
+  flatShading: true,
+  transparent: true,
+  opacity: 0.7,
+} );
+
+let mesh = new THREE.Mesh( geometry, material );
+
+scene.add( mesh );
+
+```
+
+</details>
+
+---
+
+# Second session
+
+## Draw line with the points
+
+```
+function transformPoint(inPt) {
+  let outPt = new THREE.Vector3(inPt[0], 0, inPt[1]);
+  return outPt;
+}
+
+function createLine(pts) {
+  let threePts = [];
+  for(let i=0; i<pts.length; i++) {
+    let p = pts[i];
+    let tp = transformPoint(p[0], p[1]);
+    threePts.push(tp);
+  }
+  let material = new THREE.LineBasicMaterial({
+    color: 0x0000ff
+  });
+  let geometry = new THREE.BufferGeometry().setFromPoints(threePts);
+  let line = new THREE.Line(geometry, material);
+  return line;
+}
+```
+
+## Change the projection system
+## Plot it on a sphere (add threejs sphere)
+## Apply animation
+## Few samples of projection system
