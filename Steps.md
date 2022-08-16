@@ -161,6 +161,46 @@ function createLine(pts) {
 ```
 
 ## Change the projection system
+
+In GIS, projection is the means by which you display the geometry defined by the latitudes and longitudes on a flat surface, such as paper or a screen. The earth is spherical - so some transformations have to be applied to convert points on the spherical surface of the earth to the flat plane of a map. This is done by a mathematical calculation known as a coordinate transformation.  
+There are several different types of projections that are commonly used for mapping. Some examples include Mercator, Albers, Robinson, Winkel Tripel and others. None of them are perfect and the correct one depends a lot on the intended use of the map.  
+
+![Projection Systems](images/projection-systems.png)
+
 ## Plot it on a sphere (add threejs sphere)
+
+![ThreeJS Earth](images/geoearth-screenshot.png)  
+
+<details>
+<summary>Snippet</summary>
+
+```
+
+let geoearth = new GeoEarth(container, opts);
+
+let San_Francisco = [-122.4194183, 37.774929];
+let Shanghai = [121.45806, 31.22222];
+let Singapore = [103.851959, 1.290270];
+let Mumbai = [72.877426, 19.076090];
+let Bogota = [-74.081749, 4.6097102];
+let New_York = [-74.006, 40.714];
+
+geoearth.addPoint( San_Francisco , {size: 4} );
+geoearth.addPoint( Shanghai , {size: 4} );
+geoearth.addPoint( Singapore , {size: 4} );
+geoearth.addPoint( Mumbai , {size: 4} );
+geoearth.addPoint( Bogota , {size: 4} );
+
+geoearth.addLineString([New_York, San_Francisco], {color: 0x0000ff});
+geoearth.addLineString([New_York, Bogota], {color: 0x0000ff});
+geoearth.addLineString([Bogota, San_Francisco], {color: 0x0000ff});
+geoearth.addLineString([Shanghai, Mumbai], {color: 0x0000ff});
+geoearth.addLineString([Shanghai, Singapore], {color: 0x0000ff});
+geoearth.addLineString([Singapore, Mumbai], {color: 0x0000ff});
+
+```
+
+</details>
+
 ## Apply animation
 ## Few samples of projection system
