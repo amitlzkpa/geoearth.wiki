@@ -42,7 +42,27 @@ GeoJSON supports the following geometry types: Point, LineString, Polygon, Multi
 
 ## Read a GeoJSON file with Javascript
 
-[Snippet](./Snippets.md#Read%20points)
+<details>
+<summary>Snippet</summary>
+
+```
+function readPoints(inPts) {
+  var pts = [];
+  var idx = 1;
+  while (idx < inPts.length) {
+    var secondPt = inPts[idx];
+    var firstPt = inPts[idx - 1];
+
+    console.log(firstPt);
+
+    idx++;
+  }
+
+  return pts;
+}
+```
+
+</details>
 
 ## ThreeJS scene setup
 
@@ -50,39 +70,40 @@ Create a threejs viewer.
 
 <details>
 <summary>Snippet</summary>
+
 ```
 
 let renderer, scene, camera, controls;
 
 function init() {
-    renderer = new THREE.WebGLRenderer();
-    renderer.setSize( window.innerWidth, window.innerHeight );
-    document.body.appendChild( renderer.domElement );
-    
-    
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
-    camera.position.set( 20, 20, 20 );
-    controls = new THREE.OrbitControls( camera, renderer.domElement );
-    
-    scene.add( new THREE.AmbientLight( 0x222222 ) );
-    let light = new THREE.DirectionalLight( 0xffffff, 1 );
-    light.position.set( -20, 40, 0 );
-    scene.add( light );
-    scene.add( new THREE.AxesHelper( 20 ) );
-    
-    window.addEventListener( 'resize', onWindowResize, false );
+  renderer = new THREE.WebGLRenderer();
+  renderer.setSize( window.innerWidth, window.innerHeight );
+  document.body.appendChild( renderer.domElement );
+  
+  
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+  camera.position.set( 20, 20, 20 );
+  controls = new THREE.OrbitControls( camera, renderer.domElement );
+  
+  scene.add( new THREE.AmbientLight( 0x222222 ) );
+  let light = new THREE.DirectionalLight( 0xffffff, 1 );
+  light.position.set( -20, 40, 0 );
+  scene.add( light );
+  scene.add( new THREE.AxesHelper( 20 ) );
+  
+  window.addEventListener( 'resize', onWindowResize, false );
 }
 
 function animate() {
-    requestAnimationFrame( animate );
-    renderer.render( scene, camera );
+  requestAnimationFrame( animate );
+  renderer.render( scene, camera );
 }
 
 function onWindowResize(){
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize( window.innerWidth, window.innerHeight );
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize( window.innerWidth, window.innerHeight );
 }
 
 
@@ -132,6 +153,7 @@ function createLine(pts) {
   let line = new THREE.Line(geometry, material);
   return line;
 }
+
 ```
 
 ## Change the projection system
