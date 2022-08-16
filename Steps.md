@@ -33,14 +33,15 @@
 
 GeoJSON is a format for encoding a variety of geographic data structures.  
 GeoJSON supports the following geometry types: Point, LineString, Polygon, MultiPoint, MultiLineString, and MultiPolygon. Geometric objects with additional properties are Feature objects. Sets of features are contained by FeatureCollection objects.  
+![GeoJSON Feature Types](images/geojson-feature-types.png)  
 
 ## Make a GeoJSON in QGIS
 
-![QGIS Screenshot](/images/qgis-screenshot.png)  
 [Video]()  
 [Download QGIS](https://qgis.org/en/site/forusers/download.html)  
 [Output Sample](/samples/qgis-output.geojson)  
 [Compare your file](https://quickdiff.net/)  
+![QGIS Screenshot](images/qgis-screenshot.png)  
 
 ## Read a GeoJSON file with Javascript
 
