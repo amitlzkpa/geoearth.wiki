@@ -36,14 +36,14 @@ GeoJSON supports the following geometry types: Point, LineString, Polygon, Multi
 
 ## Make a GeoJSON in QGIS
 
+![QGIS Screenshot](/images/qgis-screenshot.png)  
+[Video]()  
 [Download QGIS](https://qgis.org/en/site/forusers/download.html)  
 [Output Sample](/samples/qgis-output.geojson)  
 [Compare your file](https://quickdiff.net/)  
 
 ## Read a GeoJSON file with Javascript
 
-<details>
-<summary>Snippet</summary>
 
 ```
 function readPoints(inPts) {
@@ -62,11 +62,12 @@ function readPoints(inPts) {
 }
 ```
 
-</details>
-
 ## ThreeJS scene setup
 
 Create a threejs viewer.  
+Three.js is a cross-browser JavaScript library and application programming interface (API) used to create and display animated 3D computer graphics in a web browser.  
+We will be using this library to procedurally create and render geometry on a web-page.  
+It is a general purpose 3D visualization library - so we'll be doing the heavy lifting to read and interpret data from the GeoJSON file in a threejs compliant representation.  
 
 <details>
 <summary>Snippet</summary>
