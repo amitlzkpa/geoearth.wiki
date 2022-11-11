@@ -131,6 +131,30 @@ scene.add( mesh );
 
 </details>
 
+
+
+
+
+
+Show samples to create three cubes, cylinders, cones, pyramids, fbx
+
+Show samples for all kinds of materials, load gltf
+
+Quick note about threejs lights
+
+Load animation
+
+
+
+
+Show samples to create Line
+- Change line axis
+- Do arbitrary transform
+- Add something to third dimension (Line doesn't play too well, here's how you could create a histogram)
+
+
+
+
 ---
 
 # Second session
@@ -159,6 +183,28 @@ function createLine(pts) {
 }
 
 ```
+
+Let's think about `transformPoint` function.  
+We pass in a coordinate and get back a coordinate. In between it does some transformation/remapping/conversion to the point.  
+If math were our pure interest, we could whatever we want in this transformation process. It doesn't even have to be 3 dimensional coordinates.  
+
+However, let's look at it from the point of view of the application we were building.  
+We take in an input of coordinates from the GeoJSON files. In GeoJSON our coordinates are decimal latitude and longitude values.  
+
+If you lay out those coordinates along axes they look like a flat sheet of paper. There's one peculiar thing about the edges of this sheet of paper though.  
+If you go over from this edge you end up here. We know that because when you sail east from Japan, you run into the Americas at some point.  
+Also on the upper and lower edges things seem to be getting stretched thin.  
+
+Let's plot it directly on the XY plane.  
+Seems like our friendly familiar outline of Italy.  
+You recall that third dimension which we didn't use - let's use that to make our geometries along the surface of a sphere.
+
+Coordinates goes in, coordinates come out.
+This function converts all points in a 2D plane to points on a sphere.  
+Look at this function, it's what's called the Mercator projection.  
+
+
+
 
 ## Change the projection system
 
